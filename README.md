@@ -7,7 +7,7 @@ Kademe uygulamasının kullandığı **resmi** doğalgaz kademe sınırları ve 
 
 ## Nasıl çalışır
 
-1. **Her sabah 07:00** GitHub Actions `izleyici/kontrol.py`'yi çalıştırır.
+1. `izleyici/kontrol.py` her gün iki yerden çalışır: **BOTAŞ ve İGDAŞ** sunucudan (10:30), **Resmî Gazete** GitHub Actions'tan (07:00). BOTAŞ ve İGDAŞ GitHub'ın sunucularına kapalı. Sunucu 3 gün sonuç göndermezse GitHub haber verir.
 2. BOTAŞ yeni bir "aylık tüketim limitleri" PDF'i yayımladıysa izleyici onu okur, denetler ve bir **çekme isteği** açar. **Merge = onay**; birleştirince uygulamalar en geç bir gün içinde yeni sınırları alır.
 3. Otomatik okunamayan bir değişiklik (yeni tarife belgesi, Resmî Gazete'de EPDK kararı, günlerdir açılmayan kaynak) görürse bir **issue** açar.
 4. Elle yapılan her değişiklik de `dogrula.yml` denetiminden geçer.
@@ -17,7 +17,7 @@ Kademe uygulamasının kullandığı **resmi** doğalgaz kademe sınırları ve 
 | Yol | Ne |
 |---|---|
 | `docs/latest.json` | Yayımlanan paket (GitHub Pages) |
-| `izleyici/kontrol.py` | Günlük kontrol |
+| `izleyici/kontrol.py` | Günlük kontrol (+ `test_kontrol.py`) |
 | `izleyici/botas_limit.py` | BOTAŞ limit PDF ayrıştırıcısı (+ `test_botas_limit.py`, `ornekler/`) |
 | `izleyici/durum.json` | Dün ne görüldü (karşılaştırma için) |
 | `dogrulama/` | Uygulamanın denetim kodunun kopyası (`motor/`, değiştirmeyin) |
